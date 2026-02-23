@@ -7,19 +7,23 @@ import { UpdateTaskDto } from './dto/update-task.dto';
 // /task
 @Controller('task')
 export class TaskController {
-  constructor(private readonly taskService: TaskService) {}
+  constructor(
+    private readonly taskService: TaskService
 
-  @Post() // /task post, -> this function yenye iko hapa chini
-  create(@Body()/* req.body */ createTaskDto: CreateTaskDto) {
+  ) {}
+
+  @Post() // /task
+  create(@Body() createTaskDto: CreateTaskDto) {//DRY Do Not Repeat Yourself
+
     return this.taskService.create(createTaskDto);
   }
 
-  @Get()
+  @Get() // /task
   findAll() {
     return this.taskService.findAll();
   }
 
-  @Get(':id')
+  @Get(':id') // /task/1
   findOne(@Param('id') id: string) {
     return this.taskService.findOne(+id);
   }
